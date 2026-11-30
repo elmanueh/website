@@ -1,75 +1,23 @@
-name: release
+name: Release
 
 on:
   workflow_dispatch:
-
-concurrency:
-  group: release-actions-${{ github.repository }}
-  cancel-in-progress: false
 
 permissions:
   contents: read
 
 jobs:
   ci:
-    name: Validate source
+    name: Validate application
+    if: github.ref == 'refs/heads/main'
     uses: ./.github/workflows/ci.yml
 
   release:
-    name: Create release
+    name: Publish application
     needs: ci
-    runs-on: ubuntu-24.04
 
     permissions:
       contents: write
-      packages: read
-
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
-
-      - name: Create release
-        uses: elmanueh/release-actions@v1
-        with:
-          operation: create-release
-
-  build:
-    name: Build on ${{ matrix.runner }}
-    needs: release
-    runs-on: ${{ matrix.runner }}
-
-    permissions:
-      contents: read
       packages: write
 
-    strategy:
-      fail-fast: false
-      matrix:
-        runner:
-          - ubuntu-24.04
-          - ubuntu-24.04-arm
-
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-
-      - name: Build image
-        uses: elmanueh/release-actions@v1
-        with:
-          operation: build-image
-
-  publish:
-    name: Publish image
-    needs: build
-    runs-on: ubuntu-24.04
-
-    permissions:
-      packages: write
-
-    steps:
-      - name: Publish image
-        uses: elmanueh/release-actions@v1
-        with:
-          operation: publish-image
+    uses: elmanueh/release-actions/.github/workflows/release.yml@v1
