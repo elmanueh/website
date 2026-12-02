@@ -1,0 +1,62 @@
+{
+  "name": "Portfolio architecture",
+  "description": "Reusable C4 architecture theme for the portfolio.",
+  "elements": [
+    {
+      "tag": "Element",
+      "shape": "RoundedBox",
+      "strokeWidth": 6
+    },
+    {
+      "tag": "Person",
+      "background": "#ffffff",
+      "color": "#334155",
+      "shape": "Person",
+      "stroke": "#334155"
+    },
+    {
+      "tag": "Web Application",
+      "shape": "WebBrowser",
+      "background": "#ffffff",
+      "color": "#2563a6",
+      "stroke": "#2563a6"
+    },
+    {
+      "tag": "API Gateway",
+      "shape": "Box",
+      "background": "#ffffff",
+      "color": "#174c79",
+      "stroke": "#174c79"
+    },
+    {
+      "tag": "Microservice",
+      "shape": "RoundedBox",
+      "background": "#ffffff",
+      "color": "#527b94",
+      "stroke": "#527b94"
+    },
+    {
+      "tag": "Database",
+      "shape": "Cylinder",
+      "background": "#ffffff",
+      "color": "#187568",
+      "stroke": "#187568"
+    },
+    {
+      "tag": "Boundary:SoftwareSystem",
+      "color": "#475569",
+      "strokeWidth": 4,
+      "border": "Solid",
+      "stroke": "#64748b"
+    }
+  ],
+  "relationships": [
+    {
+      "tag": "Relationship",
+      "thickness": 3,
+      "color": "#444444",
+      "style": "Dashed",
+      "fontSize": 22
+    }
+  ]
+}
