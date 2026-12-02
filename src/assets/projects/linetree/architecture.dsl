@@ -3,22 +3,22 @@ workspace "LineTree" "Software architecture" {
         user = person "User" "A person who wants to create and explore their family history."
         linetree = softwareSystem "LineTree" {
             frontend = container "Web Application" "Single-page application that lets users create, edit and explore family trees interactively." "TypeScript and React" {
-                tags "Web Application"
+                tags "Web Application,React"
             }
             gateway = container "API Gateway" "Provides a REST API, authenticates users and delegates requests to the backend services." "TypeScript and NestJS" {
-                tags "API Gateway"
+                tags "API Gateway,NestJS"
             }
             users = container "Users" "Manages user registration and provides access to account information." "TypeScript and NestJS" {
-                tags "Microservice"
+                tags "Microservice,NestJS"
             }
             genealogy = container "Genealogy" "Manages family trees and people, infers family relationships and imports and exports GEDCOM files." "TypeScript and NestJS" {
-                tags "Microservice"
+                tags "Microservice,NestJS"
             }
-            mongo = container "MongoDB" "Stores user accounts, family trees and personal information." "MongoDB Document Database" {
-                tags "Database"
+            mongo = container "Genealogy Database" "Stores user accounts, family trees and personal information." "MongoDB Document Database" {
+                tags "Database,MongoDB"
             }
-            graph = container "GraphDB" "Stores family relationships as RDF graphs, isolated by family tree." "GraphDB RDF Triple Store" {
-                tags "Database"
+            graph = container "Relationships Database" "Stores family relationships as RDF graphs, isolated by family tree." "GraphDB RDF Triple Store" {
+                tags "Database,GraphDB"
             }
         }
         user -> frontend "Manages family trees" "HTTPS"
@@ -33,9 +33,9 @@ workspace "LineTree" "Software architecture" {
         container linetree "Containers" {
             title "LineTree - Container Diagram (C2)"
             include *
-            // Manual layout (x,y): User 150,140; Web Application 850,190;
+            // Manual layout (x,y): User 125,120; Web Application 850,190;
             // API Gateway 1550,190; Users 1200,740; Genealogy 1900,740;
-            // MongoDB 1200,1290; GraphDB 1900,1290. Canvas 2600 x 1880.
+            // Genealogy Database 1200,1290; Relationships Database 1900,1290. Canvas 2600 x 1880.
         }
         properties {
             "structurizr.title" "false"

@@ -7,41 +7,41 @@ workspace "SolidarianID" "Software architecture" {
         communityAdmin = person "Community Administrator" "Manages a community and proposes causes and actions."
         administrator = person "Administrator" "Reviews proposals and manages platform administration."
         frontend = element "Web Application" "TypeScript and Next.js" "Web application for exploring initiatives, participating and tracking proposals." {
-            tags "Web Application"
+            tags "Web Application,Next.js"
         }
         proxy = element "Reverse Proxy" "Nginx" "Routes API and administration requests to the appropriate backend application." {
-            tags "API Gateway"
+            tags "API Gateway,Nginx"
         }
         kafka = element "Apache Kafka" "Apache Kafka" "Enables asynchronous communication between the microservices and the administration application." {
-            tags "Message Broker"
+            tags "Message Broker,Kafka"
         }
         main = softwareSystem "SolidarianID Main Application" {
             group "Users Microservice" {
                 users = container "User Service" "Manages user identity, authentication, profiles and preferences." "TypeScript and NestJS" {
-                    tags "Microservice"
+                    tags "Microservice,NestJS"
                 }
                 events = container "User Event Store" "Stores user event streams for reconstructing aggregate state." "KurrentDB Event Store" {
-                    tags "Database"
+                    tags "Database,KurrentDB"
                 }
                 userDb = container "Users Database" "Stores user projections, processing checkpoints and refresh sessions." "PostgreSQL Relational Database" {
-                    tags "Database"
+                    tags "Database,PostgreSQL"
                 }
             }
             group "Communities Microservice" {
                 communities = container "Communities Service" "Manages communities, causes, actions, participation and approval requests." "TypeScript and NestJS" {
-                    tags "Microservice"
+                    tags "Microservice,NestJS"
                 }
                 communityDb = container "Communities Database" "Stores communities, initiatives, memberships and participation." "PostgreSQL Relational Database" {
-                    tags "Database"
+                    tags "Database,PostgreSQL"
                 }
             }
         }
         administration = softwareSystem "SolidarianID Administration Application" {
             admin = container "Admin Monolith" "Provides the administration panel for reviewing proposals, statistics and reports." "TypeScript, NestJS and Handlebars" {
-                tags "Monolith"
+                tags "Monolith,NestJS"
             }
             adminDb = container "Admin Database" "Stores administration data, proposals and user representations." "MongoDB Document Database" {
-                tags "Database"
+                tags "Database,MongoDB"
             }
         }
         member -> frontend "Explores and participates" "HTTPS"
@@ -63,7 +63,7 @@ workspace "SolidarianID" "Software architecture" {
         container main "Containers" {
             title "SolidarianID - Container Diagram (C2)"
             include member communityAdmin administrator frontend proxy users events userDb communities communityDb kafka admin adminDb
-            // Manual layout (x,y): Registered User 150,100; Community Administrator 850,100; Administrator 1675,100;
+            // Manual layout (x,y): Registered User 150,100; Community Administrator 850,100; Administrator 1650,100;
             // Web Application 500,700; Reverse Proxy 1650,700;
             // User Service 500,1300; Communities Service 1650,1300; Admin Monolith 2750,1300;
             // User Event Store 150,1900; Users Database 850,1900; Communities Database 1650,1900;

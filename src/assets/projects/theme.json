@@ -70,6 +70,51 @@
       "strokeWidth": 3,
       "border": "Dashed",
       "fontSize": 24
+    },
+    {
+      "tag": "React",
+      "icon": "https://cdn.jsdelivr.net/npm/devicon@2.17.0/icons/react/react-original.svg",
+      "iconPosition": "Top"
+    },
+    {
+      "tag": "NestJS",
+      "icon": "https://cdn.jsdelivr.net/npm/devicon@2.17.0/icons/nestjs/nestjs-original.svg",
+      "iconPosition": "Top"
+    },
+    {
+      "tag": "MongoDB",
+      "icon": "https://cdn.jsdelivr.net/npm/devicon@2.17.0/icons/mongodb/mongodb-original.svg",
+      "iconPosition": "Top"
+    },
+    {
+      "tag": "Next.js",
+      "icon": "https://cdn.jsdelivr.net/npm/devicon@2.17.0/icons/nextjs/nextjs-original.svg",
+      "iconPosition": "Top"
+    },
+    {
+      "tag": "Nginx",
+      "icon": "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@main/svg/nginx.svg",
+      "iconPosition": "Top"
+    },
+    {
+      "tag": "PostgreSQL",
+      "icon": "https://cdn.jsdelivr.net/npm/devicon@2.17.0/icons/postgresql/postgresql-original.svg",
+      "iconPosition": "Top"
+    },
+    {
+      "tag": "Kafka",
+      "icon": "https://cdn.jsdelivr.net/npm/devicon@2.17.0/icons/apachekafka/apachekafka-original.svg",
+      "iconPosition": "Top"
+    },
+    {
+      "tag": "GraphDB",
+      "icon": "https://cdn.jsdelivr.net/gh/Ontotext-AD/graphdb-workbench@master/packages/legacy-workbench/src/js/angular/templates/graphdb-small.svg",
+      "iconPosition": "Top"
+    },
+    {
+      "tag": "KurrentDB",
+      "icon": "https://cdn.jsdelivr.net/gh/kurrent-io/KurrentDB@master/src/KurrentDB/wwwroot/favicon.png",
+      "iconPosition": "Top"
     }
   ],
   "relationships": [
