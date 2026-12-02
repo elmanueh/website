@@ -72,6 +72,8 @@ export const es = {
     publicRepository: 'Público',
     privateRepository: 'Privado',
     latestRelease: 'Versión',
+    componentReleases: 'Versiones de los componentes',
+    projectRelease: 'Proyecto',
     noReleases: 'Sin versión'
   },
   social: {

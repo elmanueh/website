@@ -91,6 +91,8 @@ export default function GithubStats({ slug, locale }: Readonly<GithubStatsProps>
 
   const { metadata } = state
   const date = metadata.updatedAt
+  const releases = Array.isArray(metadata.releases) ? metadata.releases : null
+  const hasComponents = releases?.some(({ component }) => component !== null) ?? false
   const VisibilityIcon = metadata.visibility === 'private' ? LockKeyhole : Globe
 
   return (
@@ -106,17 +108,40 @@ export default function GithubStats({ slug, locale }: Readonly<GithubStatsProps>
           </output>
         </div>
       )}
-      <dl className="m-0 grid min-w-0 grid-cols-3 gap-x-5 gap-y-4 max-[680px]:grid-cols-1">
+      <dl
+        className={`m-0 grid min-w-0 gap-x-5 gap-y-4 max-[680px]:grid-cols-1 ${hasComponents ? 'grid-cols-2' : 'grid-cols-3'}`}
+      >
         <GithubStatItem icon={VisibilityIcon} label={labels.repository}>
           {metadata.visibility === 'private' ? labels.privateRepository : labels.publicRepository}
         </GithubStatItem>
-        <GithubStatItem icon={Tag} label={labels.latestRelease}>
-          {metadata.releaseVersion === null ? labels.valueUnavailable : metadata.releaseVersion || labels.noReleases}
-        </GithubStatItem>
+        {!hasComponents && (
+          <GithubStatItem icon={Tag} label={labels.latestRelease}>
+            {releases === null ? labels.valueUnavailable : (releases[0]?.version ?? labels.noReleases)}
+          </GithubStatItem>
+        )}
         <GithubStatItem icon={RefreshCw} label={labels.lastCommit}>
           {date ? <time dateTime={date}>{formatRelativeDate(date, locale)}</time> : labels.noCommits}
         </GithubStatItem>
       </dl>
+      {hasComponents && (
+        <section className="col-span-full min-w-0 border-t border-border pt-4" aria-label={labels.componentReleases}>
+          <div className="mb-3 flex items-center gap-2 text-xs text-muted-foreground">
+            <Tag size={14} className="shrink-0" aria-hidden="true" />
+            {labels.componentReleases}
+          </div>
+          <dl className="m-0 grid min-w-0 grid-cols-2 gap-2 max-[680px]:grid-cols-1">
+            {releases?.map(({ component, version }) => (
+              <div
+                key={component ?? ''}
+                className="flex min-w-0 flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-md bg-muted-foreground/5 px-3 py-2 text-xs"
+              >
+                <dt className="min-w-0 break-all text-foreground">{component ?? labels.projectRelease}</dt>
+                <dd className="m-0 min-w-0 break-all font-mono text-muted-foreground">{version}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
     </GithubStatsLayout>
   )
 }

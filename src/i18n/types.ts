@@ -61,6 +61,8 @@ export interface Translations {
     repository: string
     privateRepository: string
     latestRelease: string
+    componentReleases: string
+    projectRelease: string
     noReleases: string
   }
   social: SocialLabels

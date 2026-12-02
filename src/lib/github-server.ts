@@ -1,4 +1,4 @@
-import type { RepositoryMetadata } from '@/types/github'
+import type { ComponentRelease, RepositoryMetadata } from '@/types/github'
 
 const TTL = 15 * 60 * 1000
 const ACTIVITY_BLOCKS = 13
@@ -7,6 +7,8 @@ const ACTIVITY_ANCHOR = Date.UTC(1970, 0, 5)
 const REQUEST_TIMEOUT = 10_000
 const ACTIVITY_TIMEOUT = 20_000
 const MAX_ACTIVITY_PAGES = 50
+const RELEASE_TIMEOUT = 15_000
+const MAX_RELEASE_PAGES = 50
 const cache = new Map<string, { data: RepositoryMetadata; expiresAt: number }>()
 const pending = new Map<string, Promise<RepositoryMetadata>>()
 let retryAt = 0
@@ -100,13 +102,15 @@ async function fetchMetadata(repository: string, token: string | undefined): Pro
   if (typeof repo.private !== 'boolean') throw new Error('Invalid repository visibility')
 
   const updatedAt = await fetchLatestCommitDate(path, token)
-  const activity = await fetchActivity(path, token, updatedAt !== null).catch(() => null)
-  const releaseVersion = await fetchLatestRelease(path, token).catch(() => null)
+  const [activity, releases] = await Promise.all([
+    fetchActivity(path, token, updatedAt !== null).catch(() => null),
+    fetchLatestReleases(path, token).catch(() => null)
+  ])
   return {
     updatedAt,
     sourceUrl: repo.private ? null : `https://github.com/${repository}`,
     visibility: repo.private ? 'private' : 'public',
-    releaseVersion,
+    releases,
     activity
   }
 }
@@ -123,12 +127,57 @@ async function fetchLatestCommitDate(path: string, token: string | undefined): P
   return date
 }
 
-async function fetchLatestRelease(path: string, token: string | undefined): Promise<string | null> {
-  const response = await github(`${path}/releases/latest`, token)
-  if (response.status === 404) return '' // No published stable release; null means unavailable.
-  if (!response.ok) return null
-  const release = (await response.json()) as { tag_name?: unknown }
-  return typeof release.tag_name === 'string' && release.tag_name.trim() ? release.tag_name : null
+type GithubRelease = {
+  tag_name: string
+  draft: boolean
+  prerelease: boolean
+  published_at: string | null
+}
+
+function selectLatestReleases(releases: GithubRelease[]): ComponentRelease[] {
+  const latest = new Map<string | null, ComponentRelease>()
+  const published = releases
+    .filter((release) => !release.draft && !release.prerelease && release.published_at !== null)
+    .sort((a, b) => Date.parse(b.published_at ?? '') - Date.parse(a.published_at ?? ''))
+
+  for (const release of published) {
+    // Standalone: v1.2.3; component: frontend/v1.2.3.
+    const match = /^(?:([a-z0-9-]+)\/)?(v\d+\.\d+\.\d+)$/.exec(release.tag_name)
+    if (!match) continue
+
+    const component = match[1] ?? null
+    if (!latest.has(component)) {
+      latest.set(component, { component, version: match[2] })
+    }
+  }
+
+  return [...latest.values()].sort((a, b) => (a.component ?? '').localeCompare(b.component ?? ''))
+}
+
+async function fetchLatestReleases(path: string, token: string | undefined): Promise<ComponentRelease[] | null> {
+  const releases: GithubRelease[] = []
+  const deadline = Date.now() + RELEASE_TIMEOUT
+
+  for (let page = 1; page <= MAX_RELEASE_PAGES; page++) {
+    const remaining = deadline - Date.now()
+    if (remaining <= 0) return null
+    const response = await github(
+      `${path}/releases?per_page=100&page=${page}`,
+      token,
+      Math.min(REQUEST_TIMEOUT, remaining)
+    )
+    if (!response.ok) return null
+    const entries = (await response.json()) as GithubRelease[]
+    if (!Array.isArray(entries)) return null
+    releases.push(...entries)
+
+    if (!response.headers.get('link')?.includes('rel="next"')) {
+      return selectLatestReleases(releases)
+    }
+  }
+
+  // Never present a partially scanned release history as complete.
+  return null
 }
 
 export function getRepositoryMetadata(repository: string, token: string | undefined): Promise<RepositoryMetadata> {
