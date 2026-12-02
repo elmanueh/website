@@ -43,11 +43,33 @@
       "stroke": "#187568"
     },
     {
+      "tag": "Monolith",
+      "shape": "RoundedBox",
+      "background": "#ffffff",
+      "color": "#46556b",
+      "stroke": "#46556b"
+    },
+    {
+      "tag": "Message Broker",
+      "shape": "Pipe",
+      "background": "#ffffff",
+      "color": "#705b8c",
+      "stroke": "#705b8c"
+    },
+    {
       "tag": "Boundary:SoftwareSystem",
       "color": "#475569",
       "strokeWidth": 4,
       "border": "Solid",
       "stroke": "#64748b"
+    },
+    {
+      "tag": "Group",
+      "color": "#475569",
+      "stroke": "#94a3b8",
+      "strokeWidth": 3,
+      "border": "Dashed",
+      "fontSize": 24
     }
   ],
   "relationships": [
