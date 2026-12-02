@@ -67,11 +67,11 @@ export default function GithubStats({ slug, locale }: Readonly<GithubStatsProps>
           <GithubStatItem icon={Globe} label={labels.repository}>
             <Skeleton className="h-4 w-14" />
           </GithubStatItem>
-          <GithubStatItem icon={Tag} label={labels.latestRelease}>
-            <Skeleton className="h-4 w-16" />
-          </GithubStatItem>
           <GithubStatItem icon={RefreshCw} label={labels.lastCommit}>
             <Skeleton className="h-4 w-28" />
+          </GithubStatItem>
+          <GithubStatItem icon={Tag} label={labels.latestRelease}>
+            <Skeleton className="h-4 w-16" />
           </GithubStatItem>
         </dl>
       </GithubStatsLayout>
@@ -114,14 +114,14 @@ export default function GithubStats({ slug, locale }: Readonly<GithubStatsProps>
         <GithubStatItem icon={VisibilityIcon} label={labels.repository}>
           {metadata.visibility === 'private' ? labels.privateRepository : labels.publicRepository}
         </GithubStatItem>
+        <GithubStatItem icon={RefreshCw} label={labels.lastCommit}>
+          {date ? <time dateTime={date}>{formatRelativeDate(date, locale)}</time> : labels.noCommits}
+        </GithubStatItem>
         {!hasComponents && (
           <GithubStatItem icon={Tag} label={labels.latestRelease}>
             {releases === null ? labels.valueUnavailable : (releases[0]?.version ?? labels.noReleases)}
           </GithubStatItem>
         )}
-        <GithubStatItem icon={RefreshCw} label={labels.lastCommit}>
-          {date ? <time dateTime={date}>{formatRelativeDate(date, locale)}</time> : labels.noCommits}
-        </GithubStatItem>
       </dl>
       {hasComponents && (
         <section className="col-span-full min-w-0 border-t border-border pt-4" aria-label={labels.componentReleases}>

@@ -32,15 +32,16 @@ export const projectDefinitions: ProjectDefinition[] = [
     icon: SolidarianIdIcon
   },
   {
+    slug: 'linetree',
+    repository: 'elmanueh/linetree',
+    image: LineTreeIcon,
+    appUrl: 'https://linetree.elmanueh.es'
+  },
+  {
     slug: 'ariadne',
     repository: 'elmanueh/ariadne',
     image: AriadneImage,
     icon: AriadneIcon
-  },
-  {
-    slug: 'linetree',
-    repository: 'elmanueh/linetree',
-    image: LineTreeIcon
   },
   {
     slug: 'clash-of-clans-api',
