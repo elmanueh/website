@@ -42,7 +42,7 @@ const hasTocItems = tocItems.length > 0
       <div
         class:list={[
           'mt-16 grid justify-center gap-18 max-[900px]:mt-12 max-[900px]:grid-cols-1',
-          hasTocItems ? 'grid-cols-[180px_minmax(0,720px)]' : 'grid-cols-[minmax(0,720px)]'
+          hasTocItems ? 'grid-cols-[180px_minmax(0,1fr)]' : 'grid-cols-[minmax(0,720px)]'
         ]}
       >
         {hasTocItems && <ProjectTableOfContents items={tocItems} />}
