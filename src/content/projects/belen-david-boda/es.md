@@ -6,6 +6,7 @@ tags:
   - 'React'
   - 'TypeScript'
   - 'SQLite'
+  - 'Tailwind CSS'
 ---
 
 ## Una invitación que también organiza

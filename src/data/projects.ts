@@ -19,13 +19,6 @@ export const projectDefinitions: ProjectDefinition[] = [
     icon: CloudPlatformIcon
   },
   {
-    slug: 'belen-david-boda',
-    repository: 'elmanueh/belendavid-boda-web',
-    image: BelenDavidBodaImage,
-    icon: BelenDavidBodaIcon,
-    appUrl: 'https://belenydavidsecasan.es/'
-  },
-  {
     slug: 'solidarianid',
     repository: 'elmanueh/solidarianid',
     image: SolidarianIdImage,
@@ -37,6 +30,13 @@ export const projectDefinitions: ProjectDefinition[] = [
     repository: 'elmanueh/linetree',
     image: LineTreeIcon,
     appUrl: 'https://linetree.elmanueh.es'
+  },
+  {
+    slug: 'belen-david-boda',
+    repository: 'elmanueh/belendavid-boda-web',
+    image: BelenDavidBodaImage,
+    icon: BelenDavidBodaIcon,
+    appUrl: 'https://belenydavidsecasan.es/'
   },
   {
     slug: 'ariadne',

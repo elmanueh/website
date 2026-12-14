@@ -6,6 +6,7 @@ tags:
   - 'React'
   - 'TypeScript'
   - 'SQLite'
+  - 'Tailwind CSS'
 ---
 
 ## An invitation that helps with the planning

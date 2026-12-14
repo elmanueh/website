@@ -6,6 +6,7 @@ tags:
   - 'NestJS'
   - 'Apache Kafka'
   - 'Microservicios'
+  - 'GraphQL'
 ---
 
 ## Conectar personas y causas solidarias
