@@ -29,7 +29,8 @@ export const projectDefinitions: ProjectDefinition[] = [
     slug: 'solidarianid',
     repository: 'elmanueh/solidarianid',
     image: SolidarianIdImage,
-    icon: SolidarianIdIcon
+    icon: SolidarianIdIcon,
+    appUrl: 'https://solidarianid.elmanueh.es'
   },
   {
     slug: 'linetree',
